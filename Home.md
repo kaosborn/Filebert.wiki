@@ -13,3 +13,39 @@ Here is an example screen with the contents of an MP3 analyzed:
 A red nightmare indeed.
 
 The settings are permanently displayed with the analysis results organized into tabs below the settings. At the bottom are diagnostic messages.  There is one tab per file type plus the console tab which is always on the left. The console tab provides output that is identical to the console version of the program.
+Now here is another track:
+
+[[Images/Diags-Run/MP3-EbonyAndIvory1.png]]
+
+This track has many issues.
+With the Repairs checkbox enabled, these issues can be fixed by clicking the Repair buttons at the bottom.
+Without enabling the Repairs checkbox, these buttons appear disabled.
+Now two of these issues will be repaired.
+
+[[Images/Diags-Run/MP3-EbonyAndIvory2.png]]
+
+The filter box is good for performing operations against a specific format type.
+In the next example, EAC log self-hashes are checked online.
+
+[[Images/Diags-Run/MP3-LogChecksOnly1.png]]
+
+Be sure to uncheck the rip validation boxes when using this kind of filter.
+The console window provides a history of results.
+
+[[Images/Diags-Run/MP3-LogChecksOnly2.png]]
+
+Folder-level validations may be performed against folders created by either of the popular CD ripping software EAC and XLD.
+
+[[Images/Diags-Run/RipCheck1.png]]
+
+In this example, three EAC rips were found under the NewRips folder and all validated okay.
+Beside analysis of individual .log and .flac files, this check verified that the CRC-32 values
+match between the log file track entries and the actual .flac file CRC-32s.
+This step ensures that the folder's .flac files are correct for their corresponding .log file.
+
+Rip checking may be taken to the next level by checking the enable Strict box. This will ensure a quality of the highest standard.
+Next is an example that is not up to the higher standard of strict mode.
+
+[[Images/Diags-Run/RipCheck2.png]]
+
+The gap handling setting of EAC was incorrect and the rip is a reject.
