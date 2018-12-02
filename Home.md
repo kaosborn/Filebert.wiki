@@ -29,8 +29,8 @@ In the next example, EAC log self-hashes are checked online.
 
 [[Images/Diags-Run/MP3-LogChecksOnly1.png]]
 
-Be sure to uncheck the rip validation boxes when using this kind of filter.
-The console window provides a history of results.
+Be sure to uncheck the rip checks when using this kind of filter.
+Next, the console window shows a history of results.
 
 [[Images/Diags-Run/MP3-LogChecksOnly2.png]]
 
@@ -39,13 +39,26 @@ Folder-level validations may be performed against folders created by either of t
 [[Images/Diags-Run/RipCheck1.png]]
 
 In this example, three EAC rips were found under the NewRips folder and all validated okay.
-Beside analysis of individual .log and .flac files, this check verified that the CRC-32 values
-match between the log file track entries and the actual .flac file CRC-32s.
-This step ensures that the folder's .flac files are correct for their corresponding .log file.
+Beside analysis of individual `.log` and `.flac` files, this check verified that the CRC-32 values
+match between the log file track entries and the actual `.flac` file CRC-32s.
+This step ensures that the folder's `.flac` files are correct for their corresponding .log file.
 
-Rip checking may be taken to the next level by checking the enable Strict box. This will ensure a quality of the highest standard.
+Rip checking may be taken to the next level by checking the enable Strict box.
+This will ensure a quality of the highest standard.
 Next is an example that is not up to the higher standard of strict mode.
 
 [[Images/Diags-Run/RipCheck2.png]]
 
-The gap handling setting of EAC was incorrect and the rip is a reject.
+The gap handling setting of EAC was incorrect and this FLAC rip was a reject.
+
+[[Images/Diags-Run/RipCheck3.png]]
+
+This is an example of a successful MP3 rip check.
+While MP3 rip checks can't match files based on CRC-32, other rip-level checks can be performed
+such as matching the `.mp3` file count to the `.log` file and ensuring that all tracks have been ripped to the same profile (V2 here).
+These checks are in addition to the usual battery of file-level checks of all media files in the rip folder.
+In the previous example, a red tab header foreground denotes an issue with a `.m3u` file.
+
+[[Images/Diags-Run/RipCheck4.png]]
+
+Because the **Validate Exists** setting was checked, a missing file was reported as an error.
