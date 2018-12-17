@@ -24,21 +24,25 @@ Now two of these issues will be repaired.
 
 [[Images/Diags-Run/MP3-EbonyAndIvory2.png]]
 
-The filter box is good for performing operations against a specific format type.
+The filter box is for performing operations against files with a specific extension.
 In the next example, EAC log self-hashes are checked online.
 
 [[Images/Diags-Run/MP3-LogChecksOnly1.png]]
 
-Be sure to uncheck the rip checks when using this kind of filter.
-Next, the console window shows a history of results.
+Be sure to uncheck the rip check boxes when using filters.
+
+Next, switching to the console tab shows a history of results.
 
 [[Images/Diags-Run/MP3-LogChecksOnly2.png]]
 
-Folder-level validations may be performed against folders created by either of the popular CD ripping software EAC and XLD.
+This output shows that two EAC logs and one XLD log were found.
+Log self-hash checks were performed against EAC only.
+
+Folder-level media validations may be performed against folders created by either of the popular CD ripping programs EAC or XLD.
 
 [[Images/Diags-Run/RipCheck1.png]]
 
-In this example, three EAC rips were found under the NewRips folder and all validated okay.
+In this example, three EAC rips were found under the `Rips` folder and all validated OK.
 Beside analysis of individual `.log` and `.flac` files, this check verified that the CRC-32 values
 match between the log file track entries and the actual `.flac` file CRC-32s.
 This step ensures that the folder's `.flac` files are correct for their corresponding .log file.
