@@ -17,21 +17,21 @@ define a class that follows these rules:
 3. Must contain the property `public static string[] SNames { get; }`
 4. May contain the property `public static string SSubname { get; }`
 5. Must be nested. Outer class:
-   a. Must end name with `Format`
-   b. Must derive from `FormatBase`
-   c. Must contain the method `public static CreateModel (Stream, byte[], string)`
+  1. Must end name with `Format`
+  2. Must derive from `FormatBase`
+  3. Must contain the method `public static CreateModel (Stream, byte[], string)`
 
 For an example of a minimally implememented file format, see the `ApeFormat` class.
 
 https://github.com/kaosborn/Filebert/blob/master/Source/KaosFormat/Types/ApeFormat.cs
 
-Any changes to the known formats will break test unless `expectedTypes` is also updated.
+Any changes to the known formats will break test unless `ExpectedTypes` is also updated.
 
 https://github.com/kaosborn/Filebert/blob/master/TestFull/TestModel.cs
 
 ## Building
 
-The project outputs may be built using Visual Studio 2017 Community Edition or greater.
+Current builds are produced using Visual Studio 2019 Community Edition although 2017 should work fine too.
 
 https://www.visualstudio.com/en-us/products/visual-studio-community-vs.aspx
 
@@ -41,7 +41,7 @@ https://marketplace.visualstudio.com/items?itemName=VisualStudioProductTeam.Micr
 
 ## WpfDiags
 
-The **WpfDiags** project produces a single, stand-alone .NET 4.0 WPF executable.
+The **WpfDiags** project produces a standalone .NET 4.0 WPF executable.
 As a WPF application, it will display the default look of its graphical shell.
 
 The architecture of **WpfDiags** is Model-View-ViewModel (MVVM).
