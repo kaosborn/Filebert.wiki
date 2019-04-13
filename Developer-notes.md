@@ -17,9 +17,9 @@ define a class that follows these rules:
 3. Must contain the property `public static string[] SNames { get; }`
 4. May contain the property `public static string SSubname { get; }`
 5. Must be nested. Outer class:
-  1. Must end name with `Format`
-  2. Must derive from `FormatBase`
-  3. Must contain the method `public static CreateModel (Stream, byte[], string)`
+   1. Must end name with `Format`
+   2. Must derive from `FormatBase`
+   3. Must contain the method `public static CreateModel (Stream, byte[], string)`
 
 For an example of a minimally implememented file format, see the `ApeFormat` class.
 
