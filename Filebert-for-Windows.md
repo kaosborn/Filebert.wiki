@@ -57,7 +57,7 @@ Check **Exists** to validate file references in playlist and CUE files.
 Check any of **MD5**, **SHA1**, **SHA256** to perform validations of the respective digest files.
 These can be time consuming operations so are unchecked by default.
 
-## Rip checks box
+### Rip checks box
 
 Rip checking is folder-level diagnostics
 that validates the extraction of the contents of audio compact discs.
@@ -81,19 +81,19 @@ using the trailing log checksum available starting with EAC version 1.0.
 This step requires sending the log file to EAC over http.
 Support for XLD signature verification is not supported at this time.
 
-## Strict box
+### Strict box
 
 Check **Enable** to escalate the severity of selected diagnostic issues.
 For EAC log checking, enable strict mode to ensure that rips are of the highest quality.
 
-## Repairs box
+### Repairs box
 
 Check **Enable** to provide a post-diagnostic step to correct repairable issues.
 Repairs may be made by pressing the **Repair** button for each issue.
 No changes will ever be made to files without hitting **Repair** first.
 Enabling repairs will hold locks on files with pending repairs.
 
-## Filter textbox
+### Filter textbox
 
 Leaving the filter textbox blank will tell Filebert to ignore any file that is not a known extension.
 This will exclude files with otherwise known formats that are misnamed to an unrecognized extension.
