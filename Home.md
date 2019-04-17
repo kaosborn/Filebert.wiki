@@ -1,30 +1,42 @@
-Filebert is a Windows program that scans directories for media files and verifies the integrity of those files. Detailed content reports may optionally be produced. At this time the following types are supported:
+Filebert is a Windows program that scans directories for media files and verifies the integrity of those files.
+While media players take a fault-tolerant approach to issues such as file corruption, this application will report extensive diagnostics.
 
-`ape, asf/wmv/wma, avi/divx, cue, db (Thumbs), flac, flv, gif, ico, jpg/jpeg, log (EAC), log (XLD), m3u, m3u8, m4a, md5, mkv/mka, mov/qt, mp3, mp4, mpg/mpeg/vob, ogg, png, sha1, sha1x, sha256, wav`
+The following types are supported:
 
-Filebert will verify any internal CRC or self-hash against the file contents and report mismatches caused by bit rot, truncation, tampering, etc. Types that store CRCs and self-hashes include FLAC, JPEG, MP3 (LAME only), OGG, PNG, and EAC and XLD logs. Filebert makes no assumption of content based on extension - every file's contents are analyzed for its actual type. Total errors will be displayed at the end along with total file counts. Zero errors and zero warnings are good.
+`ape, asf/wmv/wma, avi/divx, cue, db (Thumbs), flac, flv, gif, ico, jpg/jpeg, log (EAC), log (XLD), m3u, m3u8, m4a, md5, mkv/mka/webm, mov/qt, mp3, mp4, mpg/mpeg/vob, ogg/ogm/ogv, png, sha1, sha1x, sha256, wav`
+
+Filebert will verify any internal CRC or self-hash against the file contents and report mismatches caused by bit rot, truncation, tampering, etc.
+Types that store CRCs and self-hashes include FLAC, JPEG, MP3 (LAME only), OGG, PNG, and EAC and XLD logs.
+Filebert makes no assumption of content based on extension - every file's contents are analyzed for its actual type.
+Total errors will be displayed at the end along with total file counts. Zero errors and zero warnings are good.
 
 Some reported issues may also be repaired. This is a two-step process. First, repairs must be enabled with the `/R` switch (or checking the box). Then each repair must be requested by pressing the Repair button. (Or confirming in the console version.)
 
-Here is an example screen with the contents of an MP3 analyzed:
+Here is an example screen with showing an analyzed MP3:
 
 [[Images/Diags-Run/MP3-RedNightmare.png]]
 
 A red nightmare indeed.
 
-The settings are permanently displayed with the analysis results organized into tabs below the settings. At the bottom are diagnostic messages.  There is one tab per file type plus the console tab which is always on the left. The console tab provides output that is identical to the console version of the program.
-Now here is another track:
+The settings are permanently displayed with file diagnostics organized into tabs below the settings.
+At the bottom are diagnostic messages.
+There is one tab per file type plus the console tab which is always on the left.
+The console tab provides output that is identical to the console version of the program.
+
+Next is diagnostics of a different MP3.
 
 [[Images/Diags-Run/MP3-EbonyAndIvory1.png]]
 
 This track has many issues.
 With the Repairs checkbox enabled, these issues can be fixed by clicking the Repair buttons at the bottom.
 Without enabling the Repairs checkbox, these buttons appear disabled.
-Now two of these issues will be repaired.
+
+Next, two of these issues will be repaired.
 
 [[Images/Diags-Run/MP3-EbonyAndIvory2.png]]
 
 The filter box is for performing operations against files with a specific extension.
+
 In the next example, EAC log self-hashes are checked online.
 
 [[Images/Diags-Run/MP3-LogChecksOnly1.png]]
@@ -48,7 +60,8 @@ match between the log file track entries and the actual `.flac` file CRC-32s.
 This step ensures that the folder's `.flac` files are correct for their corresponding .log file.
 
 Rip checking may be taken to the next level by checking the enable Strict box.
-This will ensure a quality of the highest standard.
+This will ensure quality of the highest standard.
+
 Next is an example that is not up to the higher standard of strict mode.
 
 [[Images/Diags-Run/RipCheck2.png]]
