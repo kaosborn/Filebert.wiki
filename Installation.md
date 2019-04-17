@@ -69,6 +69,6 @@ Be sure to include `/k` to wait for the escape key or the console window will va
 
 Next is an example shortcut that checks FLAC rips with the `/flacrip` and `/strict` switches.
 
-[[images/Diags-Install/Shortcut-01.png]]
+[[Images/Diags-Install/Shortcut-01.png]]
 
 A Likewise shortcut might be created for `FilebertWin.exe` with defaults set by any supplied switches.
