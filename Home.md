@@ -39,13 +39,13 @@ The filter box is for performing operations against files with a specific extens
 
 In the next example, EAC log self-hashes are checked online.
 
-[[Images/Diags-Run/MP3-LogChecksOnly1.png]]
+[[Images/Diags-Run/Flac-LogChecksOnly1.png]]
 
 Be sure to uncheck the rip check boxes when using filters.
 
 Next, switching to the console tab shows a history of results.
 
-[[Images/Diags-Run/MP3-LogChecksOnly2.png]]
+[[Images/Diags-Run/Flac-LogChecksOnly2.png]]
 
 This output shows that two EAC logs and one XLD log were found.
 Log self-hash checks were performed against EAC only.

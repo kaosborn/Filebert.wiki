@@ -3,7 +3,7 @@
 All project inputs are contained within the Visual Studio solution.
 Shared projects are used heavily for source code.
 The primary reason for using shared projects this way
-is to eliminate extra `.dll` files and reduce the payload to a single `.exe` file.
+is to eliminate `.dll` files and reduce the footprint to `.exe` files only.
 
 ## Creating new file formats
 
@@ -21,7 +21,7 @@ define a class that follows these rules:
    2. Must derive from `FormatBase`
    3. Must contain the method `public static CreateModel (Stream, byte[], string)`
 
-For an example of a minimally implememented file format, see the `ApeFormat` class.
+For an example of a minimally implemented file format, see the `ApeFormat` class.
 
 https://github.com/kaosborn/Filebert/blob/master/Source/KaosFormat/Types/ApeFormat.cs
 
