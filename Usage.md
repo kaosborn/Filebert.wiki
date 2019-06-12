@@ -5,10 +5,19 @@ Usage
 
 `FilebertWin [/s:<scope>] [/h:<hashes>] [/v:<validations>] [/R] [/flacrip] [/mp3rip] [/tags] [/webcheck] [/strict] [/f:<wildcard>] [/check] [<fileOrFolder>]`
 
+where `<scope>` is one from `Detail Verbose Lucid Terse Quiet`
+where `<hashes>` is list from `None Intrinsic FileMD5 FileSHA1 FileSHA256 MetaSHA1 MediaSHA1 PcmMD5 PcmCRC32`
+where `<validations>` is list from `None Exists MD5 SHA1 SHA256`
+where `<fileOrFolder>` is a file or folder name without wildcards.
+
 ### Control the scope of console output with the `/s` switch
+
+#### Overview
 
 Five increasing levels of diagnostic reporting is available with the `/s` switch.
 This setting does not affect the actual checks being performed - only how much is reported.
+
+This switch requires a single value from the list below.
 
 #### Options
 
@@ -20,7 +29,7 @@ This setting does not affect the actual checks being performed - only how much i
 
 #### Examples
 
-* Use `/s:Detail` to see the most detailed diagnostic messages.
+* Use `/s:Detail` to see all available diagnostics.
 
 ### Generate hashes with the `/h` switch
 
@@ -85,19 +94,114 @@ Existence checking of playlist files is also selectable.
 * Use `/v:Exists,MD5,SHA1,SHA256` to enable all hash validations and file reference checks.
 * Use `/v:0` to disable all hash validations and file reference checks.
 
-### Check EAC, XLD rips with the `/flacrip`, `/mp3rip`, `/tags`, `/webcheck` switches
+### Enable repairs with the `/R` switch
 
-Filebert performs checking of compact disc rips made with either the EAC or XLD programs.
-Combining rip checking with `/R` will also enable repairing of bad `.cue` file references.
-Combining the switches below with the `/strict` switch indicates whether the folder contains an archival quality CD rip.
+#### Overview
 
-#### Switches
+Some issues may be repaired.
+Repairs must be individually confirmed.
 
-* `/flacrip`: Verifies integrity of `.log`, `.flac` and `.cue` files.
-* `/mp3rip`: Verifies integrity of `.log`, `.mp3` and `.cue` files.
-* `/tags`: Performs rip-level analysis of `.flac` tags.
-* `/webcheck`: Validates EAC self-hash by sending `.log` contents to EAC server.
+These are the repairable issues:
+1. A phantom `.mp3` ID3v1 tag.
+2. Old EAC bug that sometimes created an `.mp3` with a bad ID3v2 tag size.
+3. End-of-file watermarks on `.avi`, `.mp4`, `.mkv` files.
+4. Incorrect file names in `.cue` files.
+5. Incorrect extensions.
+
+### Check FLAC rips made from EAC or XLD with the `/flacrip` switch
+
+#### Overview
+
+Filebert performs checking of compact disc rips made with either the EAC or XLD disc extraction programs.
+Combining rip checking with `/R` will enable repairing of bad `.cue` file references.
+Combining with `/strict` indicates if an EAC rip folder is archival quality.
+
+The core of rip checking is matching of `.flac` audio CRCs to values listed in the `.log` file.
+Enabling rip checking also augments tag analysis and supports `.cue` file repairing.
 
 #### Examples
 
-For rip check examples, see the wiki [Home](../wiki/home).
+* Use `/flacrip` to verify rip integrity of `.log`, `.flac` and `.cue` by folder.
+* Use `/flacrip /R` to verify integrity of rips and enable repairs for bad `.cue` file references.
+
+For more EAC-to-FLAC rip examples, see the wiki [Home](../wiki/home).
+
+### Check MP3 rips made from EAC or XLD with the `/mp3rip` switch
+
+#### Overview
+
+Filebert performs checking of compact disc rips made with either the EAC or XLD disc extraction programs.
+While archival quality can be indicated for FLAC rips, only limited assurance can be made for MP3 rips due to their lossyness.
+
+#### Examples
+
+* Use `/mp3rip` to verify matching track counts of `.log`, `.mp3` and `.cue`.
+
+### Analyze FLAC tags with the `/tags` switch
+
+#### Overview
+
+Filebert can perform a deep analyse of FLAC tags with the `/tags` switch.
+Combine with the `/flacrip` switch to expand this analysis to the rip level.
+Combine with `/strict` to escalate the severities of selected tag issues.
+
+#### Examples
+
+* Use `/tags /flacrip` to analyse rip-level tag consistency.
+* Use `/tags /flacrip /strict` to indicate if tagging is the bestest.
+
+### Check EAC self hash with the `/webcheck` switch
+
+#### Overview
+
+Later versions of EAC `.log` files end with a self hash that can be used to validate itself.
+This requires an internet connection to send the `.log` to the EAC server.
+
+Verification of EAC `.log` hashes without an internet connection is not supported at this time.
+Verification of XLD `.log` signatures is not supported at this time.
+
+#### Examples
+
+* Use `/webcheck /f:*.log` to check only `.log` files and verify any EAC self hashes online.
+
+### Indicate highest quality with the `/strict` switch
+
+#### Overview
+
+Filebert promotes two levels of success:
+
+* A minimum level to indicate that basic integrity is maintained. This is the default.
+* A maximum level to indicate archival quality. Get this with `/strict`.
+
+The `/strict` switch does not affect what checks are performed -
+only reporting is impacted by escalating the severities of selected issues.
+
+#### Examples
+
+* Use `/tags /strict` to ensure FLAC tags are highest quality.
+
+### Filter files to be checked with the `/f:<wildcard>` switch
+
+The `/f` switch is commonly used to check files with a single extension.
+This switch rarely works well with rip checking.
+
+#### Examples
+
+* Use `/f:*.log` to check only `.log` files.
+* Use `/f:*.md5 /v:FileMD5` to validate only `.md5` files.
+
+### Show usage with the `/?` switch
+
+#### Overview
+
+Usage is reported whenever a bad argument is encountered.
+To see usage without using a bad argument, use the `/?` switch.
+
+### Check immediately with the `/check` switch
+
+By default, the windowed Filebert doesn't begin checking files until the **Check** button is clicked.
+To begin checking as soon as launched, use the `/check` switch.
+
+#### Examples
+
+* Append `/check` to a `FilebertWin.exe` shortcut target to begin checking as soon as the shortcut is launched.
