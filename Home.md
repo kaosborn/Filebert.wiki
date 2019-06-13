@@ -18,7 +18,7 @@ Here is an example screen with showing an analyzed MP3:
 
 A red nightmare indeed.
 
-The settings are permanently displayed with file diagnostics organized into tabs below the settings.
+Settings are always shown with file diagnostics organized into tabs below the settings bar.
 At the bottom are diagnostic messages.
 There is one tab per file type plus the console tab which is always on the left.
 The console tab provides output that is identical to the console version of the program.
