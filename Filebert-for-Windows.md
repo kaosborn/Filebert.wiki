@@ -1,19 +1,20 @@
 # Filebert for Windows
 
 The graphical version of Filebert is a native Windows application
-that runs on any version of Windows from XP to 10 where .NET 4.0 is installed.
-It is primarily used on single files or folders but will recursively scan subfolders if any. // the entire structure of a folder if there are subfolders present.
-Settings are in the top strip with output shown below.
+that runs on Windows XP to Windows 10 with .NET 4.0 is installed.
+It is primarily used on single files or folders but will recursively scan any subfolders.
+
+Settings are in the top bar with results shown below below the settings.
 
 [[Images/Diags-Run/Defaults.png]]
 
 Input a file or folder name in the **Name** textbox.
-If the name specifies a folder, files in that folder and all subfolders will be diagnosed.
+If the name specifies a folder, files in that folder and all subfolders will be checked.
 Files or folders may also be supplied by dragging from File Explorer to the **File** label or navigation wheel.
 When ready to begin, hit the **Check** button.
 There is no cancel button so close the application to terminate.
 
-A text report is shown in the **Console** tab for files as they are diagnosed.
+A text report is shown in the **Console** tab for files as they are checked.
 The **Scope** of the console report may be changed at any time.
 After all files have been processed, files with known formats will appear with one tab for each extension.
 

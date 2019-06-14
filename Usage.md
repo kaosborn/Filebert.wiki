@@ -10,7 +10,7 @@ where `<hashes>` is list from `None Intrinsic FileMD5 FileSHA1 FileSHA256 MetaSH
 where `<validations>` is list from `None Exists MD5 SHA1 SHA256`  
 where `<fileOrFolder>` is a file or folder name without wildcards.
 
-### Control scope of diagnostics with the `/s:<scope>` switch
+### Control scope of diagnostics with `/s:<scope>`
 
 #### Overview
 
@@ -31,7 +31,7 @@ This setting does not affect the actual checks being performed - only how much i
 
 * Use `/s:Detail` to see all available diagnostics.
 
-### Generate hashes with the `/h:<hashes>` switch
+### Generate hashes with `/h:<hashes>`
 
 #### Overview
 
@@ -78,7 +78,7 @@ This output is suitable to copy and paste to a `.sha1` file.
 Intrinsic hashes aren't generated in this example.
 * Use `/h:0` to disable all hash generation.
 
-### Validate file existence and integrity with the `/v:<validations>` switch
+### Validate file existence and integrity with `/v:<validations>`
 
 #### Overview
 
@@ -99,7 +99,7 @@ Existence checking of playlist files is also settable.
 * Use `/v:Exists,MD5,SHA1,SHA256` to enable all hash validations and file reference checks.
 * Use `/v:0` to disable all hash validations and file reference checks.
 
-### Enable repairs with the `/R` switch
+### Enable repairs with `/R`
 
 #### Overview
 
@@ -113,7 +113,7 @@ These are the repairable issues:
 4. Incorrect file names in `.cue` files.
 5. Incorrect extensions.
 
-### Check FLAC rips made from EAC or XLD with the `/flacrip` switch
+### Check FLAC rips made from EAC or XLD with `/flacrip`
 
 #### Overview
 
@@ -131,7 +131,7 @@ Enabling rip checking also augments tag analysis and supports `.cue` file repair
 
 For more EAC-to-FLAC rip examples, see the wiki [Home](../wiki/home).
 
-### Check MP3 rips made from EAC or XLD with the `/mp3rip` switch
+### Check MP3 rips made from EAC or XLD with `/mp3rip`
 
 #### Overview
 
@@ -142,7 +142,7 @@ While archival quality can be indicated for FLAC rips, only limited assurance ca
 
 * Use `/mp3rip` to verify matching track counts of `.log`, `.mp3` and `.cue` files.
 
-### Analyze FLAC tags with the `/tags` switch
+### Analyze FLAC tags with `/tags`
 
 #### Overview
 
@@ -155,7 +155,7 @@ Combine with `/strict` to escalate the severities of selected tag issues.
 * Use `/tags /flacrip` to analyse rip-level tag consistency.
 * Use `/tags /flacrip /strict` to indicate if tagging is the bestest.
 
-### Check EAC self hash with the `/webcheck` switch
+### Check EAC self hash with `/webcheck`
 
 #### Overview
 
@@ -169,23 +169,23 @@ Verification of XLD `.log` signatures is not supported at this time.
 
 * Use `/webcheck /f:*.log` to check only `.log` files and verify any EAC self hashes online.
 
-### Indicate highest quality with the `/strict` switch
+### Indicate highest quality with `/strict`
 
 #### Overview
 
 Filebert promotes two levels of success:
 
-* A minimum level to indicate that basic integrity is maintained. This is the default.
-* A maximum level to indicate archival quality. Get this with `/strict`.
+* A minimum level to indicate if basic integrity is maintained. This is the default.
+* A maximum level to indicate archival quality. Get this with the `/strict` switch.
 
 The `/strict` switch does not affect what checks are performed -
-only reporting is impacted by escalating the severities of selected issues.
+only reporting is affected by escalating the severities of selected issues.
 
 #### Examples
 
 * Use `/tags /strict` to ensure FLAC tags are highest quality.
 
-### Filter files to be checked with the `/f:<wildcard>` switch
+### Filter files to be checked with `/f:<wildcard>`
 
 The `/f` switch is commonly used to check files with a single extension.
 This switch rarely works well with rip checking.
@@ -194,15 +194,16 @@ This switch rarely works well with rip checking.
 
 * Use `/f:*.log` to check only `.log` files.
 * Use `/f:*.md5 /v:FileMD5` to validate only `.md5` files.
+* Use `/f:*` to also check files with extensions unknown to Filebert.
 
-### Show usage with the `/?` switch
+### Show usage with `/?`
 
 #### Overview
 
-Usage is reported whenever a bad argument is encountered.
+Usage is shown whenever a bad argument is encountered.
 To see usage without using a bad argument, use the `/?` switch.
 
-### Check immediately with the `/check` switch
+### Check immediately with `/check`
 
 By default, the windowed Filebert doesn't begin checking files until the **Check** button is clicked.
 To begin checking as soon as launched, use the `/check` switch.
@@ -211,7 +212,9 @@ To begin checking as soon as launched, use the `/check` switch.
 
 * Append `/check` to a `FilebertWin.exe` shortcut target to begin checking as soon as the shortcut is launched.
 
-### Pause termination with the `/k` switch
+### Pause termination with `/k`
+
+#### Overview
 
 By default, the console Filebert exits immediately after checking is complete.
 To wait for the escape key to be pressed, use the `/k` switch.
