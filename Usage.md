@@ -10,11 +10,27 @@ where `<hashes>` is list from `None Intrinsic FileMD5 FileSHA1 FileSHA256 MetaSH
 where `<validations>` is list from `None Exists MD5 SHA1 SHA256`  
 where `<fileOrFolder>` is a file or folder name without wildcards.
 
+### Table of Contents
+
+* [Control scope of diagnostics with `/s:<scope>`](#control-scope-of-diagnostics-with-sscope)
+* [Generate hashes with `/h:<hashes>`](#generate-hashes-with-hhashes)
+* [Validate file existence and integrity with `/v:<validations>`](#validate-file-existence-and-integrity-with-vvalidations)
+* [Enable repairs with `/R`](#enable-repairs-with-r)
+* [Check FLAC rips made using EAC or XLD with `/flacrip`](#check-flac-rips-made-using-eac-or-xld-with-flacrip)
+* [Check MP3 rips made using EAC or XLD with `/mp3rip`](#check-mp3-rips-made-using-EAC-or-xld-with-mp3rip)
+* [Analyze FLAC tags with `/tags`](#analyze-flac-tags-with-tags)
+* [Check EAC self hash with `/webcheck`](#check-eac-self-hash-with-webcheck)
+* [Indicate highest quality with `/strict`](#indicate-highest-quality-with-strict)
+* [Filter files to be checked with `/f:<wildcard>`](#filter-files-to-be-checked-with-fwildcard)
+* [Show usage with `/?`](#show-usage-with-)
+* [Check immediately with `/check`](#check-immediately-with-check)
+* [Pause termination with `/k`](#pause-termination-with-k)
+
 ### Control scope of diagnostics with `/s:<scope>`
 
 #### Overview
 
-Five increasing levels of diagnostics is available with the `/s` switch.
+Five increasing levels of diagnostics are available with the `/s` switch.
 This setting does not affect the actual checks being performed - only how much is reported.
 
 #### Options
@@ -103,7 +119,7 @@ Existence checking of playlist files is also settable.
 
 #### Overview
 
-Some issues may be repaired.
+Some issues may be repaired. To enable repairs, use the `/R` switch.
 Repairs must be individually confirmed.
 
 These are the repairable issues:
@@ -113,25 +129,25 @@ These are the repairable issues:
 4. Incorrect file names in `.cue` files.
 5. Incorrect extensions.
 
-### Check FLAC rips made from EAC or XLD with `/flacrip`
+### Check FLAC rips made using EAC or XLD with `/flacrip`
 
 #### Overview
 
-Filebert performs checking of compact disc rips made with either the EAC or XLD disc extraction programs.
+Filebert performs checking of compact disc rips made using either the EAC or XLD disc extraction programs.
 Combining rip checking with `/R` will enable repairing of bad `.cue` file references.
 Combining with `/strict` indicates if an EAC rip folder is archival quality.
 
-The core of rip checking is matching of `.flac` audio CRCs to values listed in the `.log` file.
-Enabling rip checking also augments tag analysis and supports `.cue` file repairing.
+The core of rip checking is matching of `.flac` audio CRCs to copy CRCs in the `.log` file.
+Enabling rip checking also augments FLAC tag analysis and supports `.cue` file repairing.
 
 #### Examples
 
-* Use `/flacrip` to verify rip integrity of `.log`, `.flac` and `.cue` by folder.
+* Use `/flacrip` to verify rip integrity of `.log`, `.flac` and `.cue` files by folder.
 * Use `/flacrip /R` to verify integrity of rips and enable repairs for bad `.cue` file references.
 
 For more EAC-to-FLAC rip examples, see the wiki [Home](../wiki/home).
 
-### Check MP3 rips made from EAC or XLD with `/mp3rip`
+### Check MP3 rips made using EAC or XLD with `/mp3rip`
 
 #### Overview
 
