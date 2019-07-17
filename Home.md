@@ -12,9 +12,9 @@ Total errors will be displayed at the end along with total file counts. Zero err
 
 Some reported issues may also be repaired. This is a two-step process. First, repairs must be enabled with the `/R` switch (or checking the box). Then each repair must be requested by pressing the Repair button. (Or confirming in the console version.)
 
-Here is an example screen with showing an analyzed MP3:
+Here is an example screen showing an analyzed MP3:
 
-[[Images/Diags-Run/MP3-RedNightmare.png]]
+<img src="Images/Diags-Run/MP3-RedNightmare.png" width="100%">
 
 A red nightmare indeed.
 

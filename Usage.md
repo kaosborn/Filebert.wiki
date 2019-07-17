@@ -10,7 +10,7 @@ where `<hashes>` is list from `None Intrinsic FileMD5 FileSHA1 FileSHA256 MetaSH
 where `<validations>` is list from `None Exists MD5 SHA1 SHA256`  
 where `<fileOrFolder>` is a file or folder name without wildcards.
 
-### Table of Contents
+### Table of contents
 
 * [Control scope of diagnostics with `/s:<scope>`](#control-scope-of-diagnostics-with-sscope)
 * [Generate hashes with `/h:<hashes>`](#generate-hashes-with-hhashes)
