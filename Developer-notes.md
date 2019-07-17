@@ -53,6 +53,10 @@ Next are the top-level classes of the **WpfDiags** project.
 
 [[Images/Diagrams/WpfDiags.png]]
 
+Next is the domain.
+
+<img src="Images/Diagrams/DiagsDomain.png" width="100%">
+
 Note: Due to limitations of the Visual Studio class diagram tool, relationships between nested classes are not shown.
 This limitation is unfortunate because nested classes are used heavily
 with data binding outer classes containing nested API classes for that target data.
