@@ -5,7 +5,7 @@ In operating systems other than Windows, use the console Filebert.
 Below is the application at startup.
 Settings are shown at the top with results below the settings.
 
-<img src="Images/Diags-Run/Defaults.png" size="100%">
+[[Images/Diags-Run/Defaults.png]]
 
 Input a file or folder name in the **Name** textbox.
 If the name specifies a folder, files in that folder and all subfolders will be checked.

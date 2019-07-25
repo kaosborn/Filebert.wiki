@@ -14,7 +14,7 @@ Some reported issues may also be repaired. This is a two-step process. First, re
 
 Here is an example screen showing an analyzed MP3:
 
-<img src="Images/Diags-Run/MP3-RedNightmare.png" width="100%">
+[[Images/Diags-Run/MP3-RedNightmare.png]]
 
 A red nightmare indeed.
 
