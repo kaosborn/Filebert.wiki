@@ -3,7 +3,7 @@ While media players take a fault-tolerant approach to issues such as file corrup
 
 The following types are supported:
 
-`ape, asf/wmv/wma, avi/divx, cue, db (Thumbs), flac, flv, gif, ico, jpg/jpeg, log (EAC), log (XLD), m3u, m3u8, m4a, md5, mkv/mka/webm, mov/qt, mp3, mp4, mpg/mpeg/vob, ogg/ogm/ogv, png, sha1, sha1x, sha256, wav`
+`aif/aiff/aifc, ape, asf/wmv/wma, avi/divx, cue, db (Thumbs), flac, flv, gif, ico, jpg/jpeg, log (EAC), log (XLD), m3u, m3u8, m4a, md5, mkv/mka/webm, mov/qt, mp3, mp4, mpg/mpeg/vob, ogg/ogm/ogv, png, sha1, sha1x, sha256, wav`
 
 Filebert will verify any internal CRC or self-hash against the file contents and report mismatches caused by bit rot, truncation, tampering, etc.
 Types that store CRCs and self-hashes include FLAC, JPEG, MP3 (LAME only), OGG, PNG, and EAC and XLD logs.
