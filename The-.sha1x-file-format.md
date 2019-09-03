@@ -14,9 +14,9 @@ While file hash mismatches detect unwanted changes to the audio, they do not dis
 
 ### Solution
 
-The solution is the 'SHA1x' format that allows for hashes against audio portions of a file only:
+The solution is the 'SHA1x' format that allows for hashes against media portions of a file only:
 
-* Audio hashes are indicated with a colon.
+* Media hashes are indicated with a colon.
 * The asterisk and space indicators of the SHA1 format may be supplied to indicate file-level hashes.
 * A question mark may be supplied to indicate a metadata hash.
 * If a file has no discernible metadata section then the file hash is used as its media hash and an empty segment hash as its metadata hash.
